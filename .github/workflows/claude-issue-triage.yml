@@ -113,11 +113,11 @@ jobs:
             | grep -Fxf <(printf '%s\n' "$ALLOWED") | sort -u || true)
 
           while IFS= read -r l; do
-            [ -n "$l" ] && gh issue edit "$ISSUE_NUMBER" --repo "$REPO" --add-label "$l"
+            if [ -n "$l" ]; then gh issue edit "$ISSUE_NUMBER" --repo "$REPO" --add-label "$l"; fi
           done <<< "$(comm -13 <(printf '%s\n' "$CURRENT") <(printf '%s\n' "$DESIRED"))"
 
           while IFS= read -r l; do
-            [ -n "$l" ] && gh issue edit "$ISSUE_NUMBER" --repo "$REPO" --remove-label "$l"
+            if [ -n "$l" ]; then gh issue edit "$ISSUE_NUMBER" --repo "$REPO" --remove-label "$l"; fi
           done <<< "$(comm -23 <(printf '%s\n' "$CURRENT") <(printf '%s\n' "$DESIRED"))"
 
       - name: Publicar o actualizar el diagnóstico

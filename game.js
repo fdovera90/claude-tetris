@@ -308,7 +308,7 @@ function applyTheme(theme) {
   const light = theme === 'light';
   // El botón muestra el modo al que se cambiará
   themeBtn.querySelector('.theme-icon').textContent = light ? '🌙' : '☀️';
-  themeBtn.querySelector('.theme-text').textContent = light ? 'Dark' : 'Light';
+  themeBtn.querySelector('.theme-text').textContent = light ? 'Oscuro' : 'Claro';
   themeBtn.setAttribute('aria-label', light ? 'Cambiar a modo oscuro' : 'Cambiar a modo claro');
 }
 

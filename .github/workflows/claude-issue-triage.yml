@@ -78,7 +78,12 @@ jobs:
                - Área (1 o 2): area: gameplay, area: rendering, area: input, area: ui, area: ci
                - Prioridad (exactamente 1): priority: high, priority: medium, priority: low
 
-            2. `diagnosis.md`: diagnóstico general en español, en Markdown, con estas secciones:
+            2. `diagnosis.md`: diagnóstico general en español, con estas secciones. Todo el
+               contenido debe estar en Markdown compatible con GitHub (GFM), de modo que se
+               renderice correctamente en un comentario de issue: encabezados con `###`,
+               listas con `-`, código en línea con `` `backticks` ``, bloques de código con
+               fences y lenguaje (```js), tablas GFM y listas de tareas `- [ ]` cuando aplique.
+               No uses HTML ni sintaxis que GitHub no soporte:
                - **Resumen**: qué reporta o pide el issue.
                - **Clasificación**: labels elegidos y justificación breve.
                - **Código involucrado**: archivos y funciones concretas (p. ej. `clearLines()`,

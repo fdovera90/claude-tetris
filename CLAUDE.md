@@ -16,7 +16,7 @@ Three files: `index.html` (markup; canvas `#board` 300x600 = 10x20 cells at 30px
 
 `game.js` is a single global-state module (`board`, `current`, `next`, `score`, `lines`, `level`, `paused`, `gameOver`, etc., declared at the top and reset in `init()`). Key points that span the file:
 
-- **Board/pieces**: `board` is a ROWS×COLS grid of 0 or a piece type index (1–7). That same index selects the color in `COLORS` and the shape matrix in `PIECES` (index 0 is `null` in both). Adding a piece means updating both arrays in sync and the `Math.random() * 7` in `randomPiece()`.
+- **Board/pieces**: `board` is a ROWS×COLS grid of 0 or a piece type index (1–8). That same index selects the color in `COLORS` and the shape matrix in `PIECES` (index 0 is `null` in both). Adding a piece means updating both arrays in sync (`randomPiece()` uses `PIECES.length`). Piece 8 is the 3x3 "tuerca" (hollow center, a plain empty cell).
 - **Game loop**: `loop(ts)` runs via `requestAnimationFrame`, accumulates `dropAccum` against `dropInterval` for gravity, then calls `draw()`. Pause and game over stop it with `cancelAnimationFrame(animId)`; unpausing restarts it by calling `loop` directly after resetting `lastTime`.
 - **Piece lifecycle**: `lockPiece()` → `merge()` → `clearLines()` → `spawn()`. `spawn()` promotes `next`, generates a new one, and calls `endGame()` if the new piece collides immediately. `clearLines()` also updates level (`lines/10 + 1`) and `dropInterval` (`max(100, 1000 - (level-1)*90)`).
 - **Input**: single `keydown` listener at the bottom uses `e.code` (Arrows, X, Space, P). Rotation is clockwise only, with horizontal wall kicks `[0,-1,1,-2,2]` in `tryRotate()`. Soft drop gives +1/cell, hard drop +2/cell; line clears use `LINE_SCORES[n] * level`.
